@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Melhorias - LAC 124 | Lar Cooperativa Agroindustrial</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #004c3f;        
+            --primary-dark: #00362c;
+            --yellow-lar: #ffc107;     
+            --bg-color: #0b1317;       /* Modo Escuro Total */
+            --card-bg: #111d23;        /* Modo Escuro em Cards */
+            --text-main: #f1f5f9;      /* Texto Claro Principal */
+            --text-muted: #94a3b8;     /* Texto Secundário */
+            --border-color: #1e293b;   /* Bordas Discretas Escuras */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Cabeçalho */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: #111d23;
+            padding: 18px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            border: 1px solid var(--border-color);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .lar-logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .lar-graphic-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Apenas a imagem do logo fornecido sem o texto duplicado */
+        .logo-img-real {
+            height: 44px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo-divider {
+            width: 1px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .logo-text-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: -0.2px;
+        }
+
+        .logo-subtitle {
+            color: #a0aec0;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .responsible-badge {
+            color: #e2e8f0;
+            font-size: 0.85rem;
+        }
+
+        .responsible-badge strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background-color: var(--yellow-lar);
+            color: #111d23;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: filter 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(0.9);
+        }
+
+        /* Formulários */
+        .form-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            display: none;
+            border-left: 4px solid var(--yellow-lar);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-card.active {
+            display: block;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group textarea {
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            background: #18252c;
+            color: #fff;
+        }
+
+        .form-group input[type="file"] {
+            padding: 8px;
+            background: #18252c;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--yellow-lar);
+            box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.15);
+        }
+
+        /* Grade de Projetos */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-color);
+        }
+
+        .project-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .project-info h3 {
+            font-size: 1.1rem;
+            color: #ffffff;
+        }
+
+        .project-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .project-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 5px;
+        }
+
+        .project-meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            color: #34d399;
+            background: rgba(52, 211, 153, 0.1);
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .btn-edit {
+            background: #18252c;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: background 0.2s;
+        }
+
+        .btn-edit:hover {
+            background: #22323a;
+        }
+
+        /* Componente de Comparação (Antes e Depois Slider) */
+        .img-comparision-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            user-select: none;
+            cursor: pointer;
+        }
+
+        .img-comparision-container .img-after {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .img-comparision-container .img-before-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 50%;
+            overflow: hidden;
+            z-index: 2;
+            border-right: 3px solid white;
+        }
+
+        .img-comparision-container .img-before-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            max-width: none;
+        }
+
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            background: white;
+            z-index: 3;
+            cursor: ew-resize;
+        }
+
+        .slider-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            border: 2px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        .badge {
+            position: absolute;
+            top: 12px;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 4px;
+            z-index: 4;
+            color: white;
+            pointer-events: none;
+        }
+        .badge-before { left: 12px; background: rgba(0, 0, 0, 0.75); }
+        .badge-after { right: 12px; background: rgba(0, 76, 63, 0.9); }
+
+        .zoom-hint {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.75);
+            color: white;
+            padding: 4px 8px;
+            font-size: 0.7rem;
+            border-radius: 4px;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        /* Modal de Visualização Ampliada (Lightbox) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 12px;
+            max-width: 900px;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid var(--border-color);
+        }
+
+        .modal-header {
+            padding: 15px 20px;
+            background: #18252c;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-slider-container {
+            position: relative;
+            width: 100%;
+            height: 450px;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .modal-slider-container .img-after {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .modal-slider-container .img-before-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 50%;
+            overflow: hidden;
+            z-index: 2;
+            border-right: 3px solid white;
+        }
+
+        .modal-slider-container .img-before-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            max-width: none;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            .header-right {
+                width: 100%;
+                align-items: flex-start;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full {
+                grid-column: span 1;
+            }
+            .modal-slider-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Cabeçalho -->
+        <header>
+            <div class="header-left">
+                <div class="lar-logo-container">
+                    <div class="lar-graphic-logo">
+                        <!-- Apenas o logo limpo fornecido -->
+                        <img src="lar-brazil-icon.webp" alt="Logo Lar" class="logo-img-real">
+                    </div>
+                    <div class="logo-divider"></div>
+                    <div class="logo-text-group">
+                        <span class="logo-title">Lar Cooperativa Agroindustrial</span>
+                        <span class="logo-subtitle">Unidade Lac 124</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <span class="responsible-badge">Encarregado: <strong>Michel Andrade</strong></span>
+                <button class="btn-primary" onclick="toggleForm()">
+                    <i class="fa-solid fa-plus"></i> Novo Registro
+                </button>
+            </div>
+        </header>
+
+        <!-- Formulário para Adicionar -->
+        <div class="form-card" id="formCard">
+            <h3 style="margin-bottom: 20px; color: var(--yellow-lar);">Registrar Melhoria - LAC 124</h3>
+            <form id="improvementForm" onsubmit="addProject(event)">
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label>Título do Projeto / Setor</label>
+                        <input type="text" id="title" placeholder="Ex: Organização e Pintura do Setor" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Foto do ANTES (Selecione do PC)</label>
+                        <input type="file" id="imgBeforeFile" accept="image/*" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Foto do DEPOIS (Selecione do PC)</label>
+                        <input type="file" id="imgAfterFile" accept="image/*" required>
+                    </div>
+                    <div class="form-group full">
+                        <label>Descrição das Melhorias Realizadas</label>
+                        <textarea id="description" rows="3" placeholder="Detalhes dos ganhos operacionais, 5S ou manutenções..."></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Salvar Registro</button>
+            </form>
+        </div>
+
+        <!-- Formulário de Edição (Protegido por Senha) -->
+        <div class="form-card" id="editCard">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="color: var(--yellow-lar);"><i class="fa-solid fa-pen-to-square"></i> Editar Registro</h3>
+                <button type="button" onclick="closeEditForm()" style="background:none; border:none; font-size: 1rem; cursor:pointer; color: var(--text-muted);"><i class="fa-solid fa-xmark"></i> Fechar</button>
+            </div>
+            <form id="editForm" onsubmit="saveEditProject(event)">
+                <input type="hidden" id="editIndex">
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label>Título do Projeto / Setor</label>
+                        <input type="text" id="editTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Alterar Foto ANTES (Opcional)</label>
+                        <input type="file" id="editImgBeforeFile" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label>Alterar Foto DEPOIS (Opcional)</label>
+                        <input type="file" id="editImgAfterFile" accept="image/*">
+                    </div>
+                    <div class="form-group full">
+                        <label>Descrição das Melhorias</label>
+                        <textarea id="editDescription" rows="3" required></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Atualizar Registro</button>
+            </form>
+        </div>
+
+        <!-- Grade de Projetos -->
+        <div class="projects-grid" id="projectsGrid">
+            <!-- Cards inseridos aparecerão aqui -->
+        </div>
+    </div>
+
+    <!-- Modal para Visualização Ampliada (Zoom) -->
+    <div class="modal-overlay" id="zoomModal" onclick="closeZoom(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="zoomModalTitle">Visualização Ampliada</h3>
+                <button class="modal-close" onclick="closeZoomModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-slider-container" id="modalSliderContainer">
+                    <span class="badge badge-before">ANTES</span>
+                    <span class="badge badge-after">DEPOIS</span>
+                    <img class="img-after" id="zoomImgAfter" src="" alt="Depois Ampliado">
+                    <div class="img-before-wrapper" id="zoomImgBeforeWrapper" style="width: 50%;">
+                        <img id="zoomImgBefore" src="" alt="Antes Ampliado">
+                    </div>
+                    <div class="slider-handle" id="zoomSliderHandle" style="left: 50%;">
+                        <div class="slider-button"><i class="fa-solid fa-arrows-left-right"></i></div>
+                    </div>
+                </div>
+                <p id="zoomModalDesc" style="margin-top: 15px; color: var(--text-muted); font-size: 0.95rem;"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let projects = [
+            {
+                title: "Adequação e Melhoria Operacional - LAC 124",
+                description: "Padronização visual e correções estruturais executadas na unidade.",
+                imgBefore: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80",
+                imgAfter: "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=600&q=80",
+                responsible: "Michel Andrade"
+            }
+        ];
+
+        function toggleForm() {
+            const formCard = document.getElementById('formCard');
+            document.getElementById('editCard').classList.remove('active');
+            formCard.classList.toggle('active');
+        }
+
+        function closeEditForm() {
+            document.getElementById('editCard').classList.remove('active');
+        }
+
+        function renderProjects() {
+            const grid = document.getElementById('projectsGrid');
+            grid.innerHTML = '';
+
+            projects.forEach((p, index) => {
+                const card = document.createElement('div');
+                card.className = 'project-card';
+                card.innerHTML = `
+                    <div class="img-comparision-container" id="slider-${index}" onclick="openZoomModal(${index})" title="Clique para ver imagem maior">
+                        <span class="badge badge-before">ANTES</span>
+                        <span class="badge badge-after">DEPOIS</span>
+                        <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar</span>
+                        
+                        <img class="img-after" src="${p.imgAfter}" alt="Depois">
+                        <div class="img-before-wrapper" style="width: 50%;">
+                            <img src="${p.imgBefore}" alt="Antes" id="img-before-target-${index}">
+                        </div>
+                        <div class="slider-handle" style="left: 50%;">
+                            <div class="slider-button"><i class="fa-solid fa-arrows-left-right"></i></div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>${p.title}</h3>
+                        <p>${p.description}</p>
+                        <div class="project-footer">
+                            <div class="project-meta">
+                                <i class="fa-solid fa-user-check"></i> ${p.responsible}
+                            </div>
+                            <button class="btn-edit" onclick="requestEdit(${index})">
+                                <i class="fa-solid fa-pen"></i> Editar
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+                
+                setTimeout(() => {
+                    const container = document.getElementById(`slider-${index}`);
+                    const imgBeforeEl = document.getElementById(`img-before-target-${index}`);
+                    if (container && imgBeforeEl) {
+                        imgBeforeEl.style.width = container.offsetWidth + 'px';
+                    }
+                }, 50);
+
+                initSlider(`slider-${index}`);
+            });
+        }
+
+        function addProject(event) {
+            event.preventDefault();
+            const title = document.getElementById('title').value;
+            const description = document.getElementById('description').value;
+            
+            const fileBefore = document.getElementById('imgBeforeFile').files[0];
+            const fileAfter = document.getElementById('imgAfterFile').files[0];
+
+            if (!fileBefore || !fileAfter) {
+                alert("Por favor, selecione ambas as imagens (Antes e Depois).");
+                return;
+            }
+
+            const readerBefore = new FileReader();
+            const readerAfter = new FileReader();
+
+            readerBefore.onload = function(eBefore) {
+                readerAfter.onload = function(eAfter) {
+                    projects.unshift({ 
+                        title, 
+                        imgBefore: eBefore.target.result, 
+                        imgAfter: eAfter.target.result, 
+                        description, 
+                        responsible: "Michel Andrade" 
+                    });
+                    
+                    document.getElementById('improvementForm').reset();
+                    toggleForm();
+                    renderProjects();
+                };
+                readerAfter.readAsDataURL(fileAfter);
+            };
+            readerBefore.readAsDataURL(fileBefore);
+        }
+
+        function requestEdit(index) {
+            const senha = prompt("Digite a senha de encarregado para editar:");
+            if (senha === "2414") {
+                const p = projects[index];
+                document.getElementById('editIndex').value = index;
+                document.getElementById('editTitle').value = p.title;
+                document.getElementById('editDescription').value = p.description;
+                document.getElementById('editImgBeforeFile').value = "";
+                document.getElementById('editImgAfterFile').value = "";
+
+                document.getElementById('formCard').classList.remove('active');
+                document.getElementById('editCard').classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (senha !== null) {
+                alert("Senha incorreta!");
+            }
+        }
+
+        function saveEditProject(event) {
+            event.preventDefault();
+            const index = document.getElementById('editIndex').value;
+            const title = document.getElementById('editTitle').value;
+            const description = document.getElementById('editDescription').value;
+            
+            const fileBefore = document.getElementById('editImgBeforeFile').files[0];
+            const fileAfter = document.getElementById('editImgAfterFile').files[0];
+
+            const updateData = (newBefore, newAfter) => {
+                projects[index].title = title;
+                projects[index].description = description;
+                if(newBefore) projects[index].imgBefore = newBefore;
+                if(newAfter) projects[index].imgAfter = newAfter;
+
+                closeEditForm();
+                renderProjects();
+                alert("Registro atualizado com sucesso!");
+            };
+
+            if (fileBefore && fileAfter) {
+                const r1 = new FileReader();
+                const r2 = new FileReader();
+                r1.onload = (e1) => {
+                    r2.onload = (e2) => {
+                        updateData(e1.target.result, e2.target.result);
+                    };
+                    r2.readAsDataURL(fileAfter);
+                };
+                r1.readAsDataURL(fileBefore);
+            } else if (fileBefore) {
+                const r1 = new FileReader();
+                r1.onload = (e1) => {
+                    updateData(e1.target.result, null);
+                };
+                r1.readAsDataURL(fileBefore);
+            } else if (fileAfter) {
+                const r2 = new FileReader();
+                r2.onload = (e2) => {
+                    updateData(null, e2.target.result);
+                };
+                r2.readAsDataURL(fileAfter);
+            } else {
+                updateData(null, null);
+            }
+        }
+
+        function initSlider(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const sliderBefore = container.querySelector('.img-before-wrapper');
+            const sliderHandle = container.querySelector('.slider-handle');
+
+            let isDragging = false;
+
+            const handleMove = (clientX) => {
+                const rect = container.getBoundingClientRect();
+                let x = clientX - rect.left;
+                
+                if (x < 0) x = 0;
+                if (x > rect.width) x = rect.width;
+
+                const percent = (x / rect.width) * 100;
+                sliderBefore.style.width = `${percent}%`;
+                sliderHandle.style.left = `${percent}%`;
+            };
+
+            container.addEventListener('mousedown', (e) => { isDragging = true; handleMove(e.clientX); e.stopPropagation(); });
+            window.addEventListener('mouseup', () => { isDragging = false; });
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                handleMove(e.clientX);
+            });
+
+            container.addEventListener('touchstart', (e) => { isDragging = true; handleMove(e.touches[0].clientX); e.stopPropagation(); });
+            window.addEventListener('touchend', () => { isDragging = false; });
+            window.addEventListener('touchmove', (e) => {
+                if (!isDragging) return;
+                handleMove(e.touches[0].clientX);
+            });
+        }
+
+        function openZoomModal(index) {
+            const p = projects[index];
+            document.getElementById('zoomModalTitle').innerText = p.title;
+            document.getElementById('zoomModalDesc').innerText = p.description;
+            document.getElementById('zoomImgAfter').src = p.imgAfter;
+            
+            const zoomImgBefore = document.getElementById('zoomImgBefore');
+            zoomImgBefore.src = p.imgBefore;
+            
+            document.getElementById('zoomModal').classList.add('active');
+            
+            setTimeout(() => {
+                const modalContainer = document.getElementById('modalSliderContainer');
+                zoomImgBefore.style.width = modalContainer.offsetWidth + 'px';
+            }, 50);
+
+            initSlider('modalSliderContainer');
+        }
+
+        function closeZoomModal() {
+            document.getElementById('zoomModal').classList.remove('active');
+        }
+
+        function closeZoom(e) {
+            if(e.target.id === 'zoomModal') {
+                closeZoomModal();
+            }
+        }
+
+        renderProjects();
+    </script>
+</body>
+</html>
